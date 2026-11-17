@@ -11,6 +11,7 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 * `cli_scanner.py` — Command-line security gate with exit codes (`0`/`1`), UTF-8 support, and `# ai-scan-ignore` suppression handling.
 * `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for testing.
 * `app_fix_1.py` — Patched script using `ipaddress` validation and parameterized `subprocess.run()`.
+* log_analyzer.py & auth.log — Tier-2 SOC log analyzer that detects brute-force attacks and confirmed account compromises.
 
 ---
 
@@ -89,6 +90,14 @@ python cli_scanner.py app_vul.py
 * Returns exit code `1` (`FAIL`) if a critical vulnerability is detected.
 * Returns exit code `0` (`PASS`) if the code is safe or contains `# ai-scan-ignore`.
 
+### 4. Run the AI SOC Log Analyzer
+```cmd
+python log_analyzer.py
+```
+* **What it does:** Reads raw server authentication events from `auth.log` and analyzes them using a Tier-2 SOC Analyst system prompt.
+* **Threat detection:** Automatically correlates repeated failed login attempts with subsequent successful logins from the same IP address to distinguish simple brute-force noise from confirmed account compromises.
+* **Output:** Generates a structured incident report detailing the severity level (`Low`, `Medium`, or `Critical`), compromised accounts, attacker IP addresses, and immediate containment actions.
+
 ---
 
 ## ⚙️ Automating Security in the SDLC (Git Pre-Commit Hook)
@@ -119,6 +128,7 @@ To automatically block vulnerable Python files before every commit:
 ---
 
 ## ☁️ Pushing to GitHub
+
 
 1. Create a new empty repository named `ai-security-lab` on [GitHub](https://github.com) (without initializing a README).
 2. Connect your local folder and push your commits:
