@@ -1,0 +1,104 @@
+# 🛡️ Local AI Security Lab & DevSecOps Pipeline
+
+A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`llama3.2:3b`)**, and **Git Hooks**. This repository demonstrates how to build AI-powered vulnerability scanners, defend AI applications against prompt injection attacks, and automate security gates inside the Software Development Life Cycle (SDLC).
+
+---
+
+## 📂 Project Structure
+
+* `scanner.py` — Basic static code auditor that detects vulnerabilities like SQL Injection.
+* `guardrail.py` — Two-stage AI security firewall that blocks prompt injection and roleplay jailbreaks.
+* `cli_scanner.py` — Command-line security gate with exit codes (`0`/`1`), UTF-8 support, and `# ai-scan-ignore` suppression handling.
+* `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for testing.
+* `app_fix_1.py` — Patched script using `ipaddress` validation and parameterized `subprocess.run()`.
+
+---
+
+## 🛠️ Complete Environment Setup (Windows D: Drive)
+
+Follow these steps to replicate this offline AI security environment on a Windows machine without filling up the C: drive.
+
+### 1. Configure Ollama on the D: Drive
+1. Open **System Properties > Environment Variables** on Windows.
+2. Under **User variables**, click **New** and create:
+   * **Variable name:** `OLLAMA_MODELS`
+   * **Variable value:** `D:\OllamaModels`
+3. Download the Windows installer from [ollama.com](https://ollama.com).
+4. Open Command Prompt in the download folder and install Ollama onto the D: drive:
+   ```cmd
+   OllamaSetup.exe /DIR="D:\Ollama"
+   ```
+5. Pull the local lightweight LLM into your `D:\OllamaModels` folder:
+   ```cmd
+   ollama run llama3.2:3b
+   ```
+   *(Type `/exit` once the model loads).*
+
+### 2. Install Python on the D: Drive
+1. Download the Windows installer from [python.org/downloads](https://python.org).
+2. Run the installer and **check the box** for **Add python.exe to PATH**.
+3. Select **Customize installation** > **Next**, and set the install location to:
+   ```text
+   D:\Python312
+   ```
+4. If Windows opens the Microsoft Store when typing `python`, go to **Settings > Apps > Advanced app settings > App execution aliases** and turn **Off** both `python.exe` and `python3.exe` App Installers.
+
+### 3. Set Up the Workspace & Dependencies
+1. Open Command Prompt and create the project directory on the D: drive:
+   ```cmd
+   D:
+   mkdir ai-security-lab
+   cd ai-security-lab
+   ```
+2. Install the official Ollama Python library:
+   ```cmd
+   pip install ollama
+   ```
+
+---
+
+## 🚀 Usage Guide
+
+### 1. Run the Standalone Vulnerability Scanner
+```cmd
+python scanner.py
+```
+
+### 2. Test the Prompt Injection Guardrail
+```cmd
+python guardrail.py
+```
+
+### 3. Scan a Specific File via CLI
+```cmd
+python cli_scanner.py app_vul.py
+```
+* Returns exit code `1` (`FAIL`) if a critical vulnerability is detected.
+* Returns exit code `0` (`PASS`) if the code is safe or contains `# ai-scan-ignore`.
+
+---
+
+## ⚙️ Automating Security in the SDLC (Git Pre-Commit Hook)
+
+To automatically block vulnerable Python files before every commit:
+
+1. Initialize Git inside `D:\ai-security-lab`:
+   ```cmd
+   git init
+   ```
+2. Create the file `.git\hooks\pre-commit` (with no file extension) and add:
+   ```sh
+   #!/bin/sh
+   echo "Running local AI Security Gate..."
+
+   for file in \$(git diff --cached --name-only --diff-filter=ACM | grep '\.py\$'); do
+       python cli_scanner.py "\$file"
+       if [ \$? -ne 0 ]; then
+           echo "Commit blocked by AI Security Scanner!"
+           exit 1
+       fi
+   done
+
+   exit 0
+   ```
+3. Stage and commit your code (`git add <file>` followed by `git commit -m "message"`). Any vulnerable Python file will automatically fail the check and block the commit.
