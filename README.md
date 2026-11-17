@@ -43,7 +43,20 @@ Follow these steps to replicate this offline AI security environment on a Window
    ```
 4. If Windows opens the Microsoft Store when typing `python`, go to **Settings > Apps > Advanced app settings > App execution aliases** and turn **Off** both `python.exe` and `python3.exe` App Installers.
 
-### 3. Set Up the Workspace & Dependencies
+### 3. Install and Configure Git
+1. Download the Windows installer from [git-scm.com](https://git-scm.com).
+2. Run the installer using the default recommended settings (which automatically adds Git to your Windows PATH).
+3. Open a fresh Command Prompt and verify the installation:
+   ```cmd
+   git --version
+   ```
+4. Configure your Git author name and email:
+   ```cmd
+   git config --global user.name "Your Name"
+   git config --global user.email "your-email@example.com"
+   ```
+
+### 4. Set Up the Workspace & Dependencies
 1. Open Command Prompt and create the project directory on the D: drive:
    ```cmd
    D:
@@ -102,3 +115,15 @@ To automatically block vulnerable Python files before every commit:
    exit 0
    ```
 3. Stage and commit your code (`git add <file>` followed by `git commit -m "message"`). Any vulnerable Python file will automatically fail the check and block the commit.
+
+---
+
+## ☁️ Pushing to GitHub
+
+1. Create a new empty repository named `ai-security-lab` on [GitHub](https://github.com) (without initializing a README).
+2. Connect your local folder and push your commits:
+   ```cmd
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/ai-security-lab.git
+   git push -u origin main
+   ```
