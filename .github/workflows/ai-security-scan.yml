@@ -24,7 +24,9 @@ jobs:
 
       - name: Install Ollama and Pull Coding Model
         run: |
-          curl -fsSL https://ollama.com | sh
+          OLLAMA_URL="https://ollama.com"
+          SCRIPT_NAME="install.sh"
+          curl -fsSL "$OLLAMA_URL/$SCRIPT_NAME" | sh
           ollama serve &
           sleep 5
           ollama pull qwen2.5-coder:3b
