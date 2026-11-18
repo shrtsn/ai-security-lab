@@ -30,7 +30,8 @@ system_prompt = (
 print(f"🔍 Scanning {target_file}...")
 
 response = ollama.chat(
-    model="llama3.2:3b",
+#    model="llama3.2:3b",
+    model="qwen2.5-coder:3b",
     options={"temperature": 0},
     messages=[
         {"role": "system", "content": system_prompt},
