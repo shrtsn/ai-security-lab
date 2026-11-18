@@ -1,0 +1,37 @@
+name: AI Security Code Scan
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python Dependencies
+        run: pip install ollama
+
+      - name: Install Ollama and Pull Coding Model
+        run: |
+          curl -fsSL https://ollama.com | sh
+          ollama serve &
+          sleep 5
+          ollama pull qwen2.5-coder:3b
+
+      - name: Run AI Security Scanner
+        run: |
+          for file in *.py; do
+            echo "Auditing $file in cloud CI/CD..."
+            python cli_scanner.py "$file"
+          done
