@@ -1,6 +1,8 @@
+![AI Security Code Scan](https://github.com<your-username>/ai-security-lab/actions/workflows/ai-security-scan.yml/badge.svg)
+
 # 🛡️ Local AI Security Lab & DevSecOps Pipeline
 
-A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`llama3.2:3b`)**, and **Git Hooks**. This repository demonstrates how to build AI-powered vulnerability scanners, defend AI applications against prompt injection attacks, and automate security gates inside the Software Development Life Cycle (SDLC).
+A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`llama3.2:3b` & `qwen2.5-coder:3b`)**, **Git Hooks**, and **GitHub Actions**. This repository demonstrates how to build AI-powered vulnerability scanners, defend AI applications against prompt injection attacks, automate SOAR log remediation, and enforce security gates inside the Software Development Life Cycle (SDLC).
 
 ---
 
@@ -8,10 +10,11 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 
 * `scanner.py` — Basic static code auditor that detects vulnerabilities like SQL Injection.
 * `guardrail.py` — Two-stage AI security firewall that blocks prompt injection and roleplay jailbreaks.
-* `cli_scanner.py` — Command-line security gate with exit codes (`0`/`1`), UTF-8 support, and `# ai-scan-ignore` suppression handling.
-* `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for testing.
+* `cli_scanner.py` — Command-line SAST security gate powered by `qwen2.5-coder:3b` with exit codes (`0`/`1`), UTF-8 support, and `# ai-scan-ignore` suppression handling.
+* `log_analyzer.py` & `auth.log` — Automated SOAR log analyzer that detects brute-force attacks, identifies confirmed account compromises, and generates ready-to-run Windows/Linux firewall blocking rules.
+* `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for local testing (ignored in Git).
 * `app_fix_1.py` — Patched script using `ipaddress` validation and parameterized `subprocess.run()`.
-* log_analyzer.py & auth.log — Tier-2 SOC log analyzer that detects brute-force attacks and confirmed account compromises.
+* `.github/workflows/ai-security-scan.yml` — Cloud CI/CD pipeline that automatically audits all Python files on every push or pull request.
 
 ---
 
@@ -29,11 +32,14 @@ Follow these steps to replicate this offline AI security environment on a Window
    ```cmd
    OllamaSetup.exe /DIR="D:\Ollama"
    ```
-5. Pull the local lightweight LLM into your `D:\OllamaModels` folder:
+5. Pull both local models into your `D:\OllamaModels` folder:
    ```cmd
    ollama run llama3.2:3b
    ```
-   *(Type `/exit` once the model loads).*
+   *(Type `/exit` once the model loads, then pull the specialized coding model)*:
+   ```cmd
+   ollama pull qwen2.5-coder:3b
+   ```
 
 ### 2. Install Python on the D: Drive
 1. Download the Windows installer from [python.org/downloads](https://python.org).
@@ -90,19 +96,19 @@ python cli_scanner.py app_vul.py
 * Returns exit code `1` (`FAIL`) if a critical vulnerability is detected.
 * Returns exit code `0` (`PASS`) if the code is safe or contains `# ai-scan-ignore`.
 
-### 4. Run the AI SOC Log Analyzer
+### 4. Run the AI SOAR Log Analyzer
 ```cmd
 python log_analyzer.py
 ```
-* **What it does:** Reads raw server authentication events from `auth.log` and analyzes them using a Tier-2 SOC Analyst system prompt.
-* **Threat detection:** Automatically correlates repeated failed login attempts with subsequent successful logins from the same IP address to distinguish simple brute-force noise from confirmed account compromises.
-* **Output:** Generates a structured incident report detailing the severity level (`Low`, `Medium`, or `Critical`), compromised accounts, attacker IP addresses, and immediate containment actions.
+* **What it does:** Reads raw server authentication events from `auth.log` and analyzes them using a structured JSON SOAR prompt.
+* **Threat detection:** Correlates repeated failed login attempts with subsequent successful logins from the same IP address to detect confirmed account compromises.
+* **Automated remediation:** Outputs the incident severity, compromised account, and ready-to-run firewall blocking commands for Linux (`ufw` / `iptables`) and Windows (`netsh`).
 
 ---
 
 ## ⚙️ Automating Security in the SDLC (Git Pre-Commit Hook)
 
-To automatically block vulnerable Python files before every commit:
+To automatically block vulnerable Python files before every local commit:
 
 1. Initialize Git inside `D:\ai-security-lab`:
    ```cmd
@@ -124,19 +130,6 @@ To automatically block vulnerable Python files before every commit:
    exit 0
    ```
 3. Stage and commit your code (`git add <file>` followed by `git commit -m "message"`). Any vulnerable Python file will automatically fail the check and block the commit.
-
----
-
-## ☁️ Pushing to GitHub
-
-
-1. Create a new empty repository named `ai-security-lab` on [GitHub](https://github.com) (without initializing a README).
-2. Connect your local folder and push your commits:
-   ```cmd
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/ai-security-lab.git
-   git push -u origin main
-   ```
 
 ---
 
