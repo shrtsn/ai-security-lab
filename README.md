@@ -137,3 +137,20 @@ To automatically block vulnerable Python files before every commit:
    git remote add origin https://github.com/<your-username>/ai-security-lab.git
    git push -u origin main
    ```
+
+---
+
+## ☁️ Cloud CI/CD Security Pipeline (GitHub Actions)
+
+In addition to local pre-commit checks, this repository enforces a second, automated security gate in the cloud using **GitHub Actions** (`.github/workflows/ai-security-scan.yml`). This guarantees that code pushed from any machine—even if local Git hooks are bypassed—is audited before merging.
+
+### 🔄 How the Cloud Pipeline Works
+1. **Automatic Triggers:** The workflow runs automatically on every `push` or `pull_request` targeting the `main` branch.
+2. **Ephemeral Cloud Environment:** GitHub spins up a clean `ubuntu-latest` runner with Python `3.12` and installs the `ollama` Python SDK.
+3. **Headless LLM Provisioning:** The runner installs Ollama in Linux, launches the background inference server (`ollama serve &`), and pulls the `qwen2.5-coder:3b` coding model.
+4. **Automated Code Audit:** The pipeline loops through all tracked `.py` files and executes `python cli_scanner.py "$file"`.
+5. **Build Enforcement:** If `qwen2.5-coder:3b` detects a critical vulnerability, `cli_scanner.py` exits with status code `1`, immediately failing the CI/CD build and blocking unsafe pull requests.
+
+### 🛡️ Defense-in-Depth SDLC Architecture
+* **Layer 1 — Local Pre-Commit Hook:** Catches vulnerabilities instantly on the developer's workstation before code ever leaves the machine.
+* **Layer 2 — GitHub Actions CI/CD:** Acts as an independent, tamper-proof cloud verification gate on every commit and pull request.
