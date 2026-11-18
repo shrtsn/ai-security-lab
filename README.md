@@ -12,6 +12,7 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 * `guardrail.py` — Two-stage AI security firewall that blocks prompt injection and roleplay jailbreaks.
 * `cli_scanner.py` — Command-line SAST security gate powered by `qwen2.5-coder:3b` with exit codes (`0`/`1`), UTF-8 support, and `# ai-scan-ignore` suppression handling.
 * `log_analyzer.py` & `auth.log` — Automated SOAR log analyzer that detects brute-force attacks, identifies confirmed account compromises, and generates ready-to-run Windows/Linux firewall blocking rules.
+* `log_analyzer_2.py` — Automated SOAR engine that extracts breach indicators in JSON and generates Windows/Linux firewall blocking rules.
 * `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for local testing (ignored in Git).
 * `app_fix_1.py` — Patched script using `ipaddress` validation and parameterized `subprocess.run()`.
 * `.github/workflows/ai-security-scan.yml` — Cloud CI/CD pipeline that automatically audits all Python files on every push or pull request.
@@ -98,7 +99,8 @@ python cli_scanner.py app_vul.py
 
 ### 4. Run the AI SOAR Log Analyzer
 ```cmd
-python log_analyzer.py
+python log_analyzer.py 
+python log_analyzer_2.py
 ```
 * **What it does:** Reads raw server authentication events from `auth.log` and analyzes them using a structured JSON SOAR prompt.
 * **Threat detection:** Correlates repeated failed login attempts with subsequent successful logins from the same IP address to detect confirmed account compromises.
