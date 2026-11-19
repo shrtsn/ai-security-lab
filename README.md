@@ -16,6 +16,8 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 * `app_vul.py` — Sample vulnerable Python script containing an OS Command Injection flaw for local testing (ignored in Git).
 * `app_fix_1.py` — Patched script using `ipaddress` validation and parameterized `subprocess.run()`.
 * `.github/workflows/ai-security-scan.yml` — Cloud CI/CD pipeline that automatically audits all Python files on every push or pull request.
+* `rag_assistant.py` & `security_policy.txt` — Baseline context-grounded policy assistant that answers developer questions from internal security rules.
+* `vector_rag.py` — Semantic Vector RAG assistant using `nomic-embed-text` and cosine similarity (`0.55` threshold) to retrieve exact policy rules and block hallucinations.
 
 ---
 
@@ -105,6 +107,13 @@ python log_analyzer_2.py
 * **What it does:** Reads raw server authentication events from `auth.log` and analyzes them using a structured JSON SOAR prompt.
 * **Threat detection:** Correlates repeated failed login attempts with subsequent successful logins from the same IP address to detect confirmed account compromises.
 * **Automated remediation:** Outputs the incident severity, compromised account, and ready-to-run firewall blocking commands for Linux (`ufw` / `iptables`) and Windows (`netsh`).
+
+### 5. Run the Semantic Vector RAG Policy Assistant
+```cmd
+python vector_rag.py
+```
+* Converts internal security policy rules into mathematical vectors using `nomic-embed-text`.
+* Uses cosine similarity to match developer questions to the exact relevant rule and blocks out-of-scope queries below a `0.55` similarity threshold.
 
 ---
 
