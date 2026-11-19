@@ -18,6 +18,7 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 * `.github/workflows/ai-security-scan.yml` — Cloud CI/CD pipeline that automatically audits all Python files on every push or pull request.
 * `rag_assistant.py` & `security_policy.txt` — Baseline context-grounded policy assistant that answers developer questions from internal security rules.
 * `vector_rag.py` — Semantic Vector RAG assistant using `nomic-embed-text` and cosine similarity (`0.55` threshold) to retrieve exact policy rules and block hallucinations.
+* `security_suite.py` — Unified CLI dashboard that integrates SAST code auditing, prompt injection guardrails, SOAR log remediation, and Vector RAG policy Q&A into one interactive menu.
 
 ---
 
@@ -114,6 +115,13 @@ python vector_rag.py
 ```
 * Converts internal security policy rules into mathematical vectors using `nomic-embed-text`.
 * Uses cosine similarity to match developer questions to the exact relevant rule and blocks out-of-scope queries below a `0.55` similarity threshold.
+
+### 6. Launch the Unified AI Security Suite (Capstone)
+```cmd
+python security_suite.py
+```
+* **Centralized Command Menu:** Provides an interactive terminal dashboard to run all four core AI security modules from a single interface.
+* **Integrated Workflows:** Allows engineers to audit Python files (`qwen2.5-coder:3b`), test prompt injection defenses (`llama3.2:3b`), generate SOAR firewall containment rules, and query internal security policies via Vector RAG (`nomic-embed-text`) without switching scripts.
 
 ---
 
