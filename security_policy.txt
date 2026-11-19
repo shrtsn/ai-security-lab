@@ -1,0 +1,5 @@
+ACME CORP AI & SDLC SECURITY POLICY (v2.1)
+1. Approved Models: Developers may only use locally hosted Ollama models (llama3.2:3b or qwen2.5-coder:3b). External public AI APIs are strictly prohibited for proprietary source code.
+2. Password Storage: All user passwords must be hashed using Argon2id or bcrypt with a minimum work factor of 12. MD5 and SHA-1 are banned.
+3. Critical Vulnerability SLA: Any Critical SAST finding or confirmed root compromise must be contained within 15 minutes and patched within 24 hours.
+4. Suppression Governance: Using '# ai-scan-ignore' requires written approval from a Lead Security Champion in the pull request description.
