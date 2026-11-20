@@ -20,6 +20,9 @@ A self-hosted, offline AI security laboratory built with **Python**, **Ollama (`
 * `vector_rag.py` — Semantic Vector RAG assistant using `nomic-embed-text` and cosine similarity (`0.55` threshold) to retrieve exact policy rules and block hallucinations.
 * `security_suite.py` — Unified CLI dashboard that integrates SAST code auditing, prompt injection guardrails, SOAR log remediation, and Vector RAG policy Q&A into one interactive menu.
 
+* `token_tracker.py` — Shared telemetry utility that automatically captures the active Ollama model name and logs input/output token consumption to `token_usage.csv`.
+
+
 ---
 
 ## 🛠️ Complete Environment Setup (Windows D: Drive)
@@ -123,6 +126,12 @@ python security_suite.py
 * **Centralized Command Menu:** Provides an interactive terminal dashboard to run all four core AI security modules from a single interface.
 * **Integrated Workflows:** Allows engineers to audit Python files (`qwen2.5-coder:3b`), test prompt injection defenses (`llama3.2:3b`), generate SOAR firewall containment rules, and query internal security policies via Vector RAG (`nomic-embed-text`) without switching scripts.
 
+### 7. View Cumulative Token Telemetry
+```cmd
+python token_tracker.py
+```
+* **Automatic Model Detection:** Dynamically extracts the active model name (`qwen2.5-coder:3b`, `llama3.2:3b`, etc.) directly from each Ollama API response.
+* **Cumulative Reporting:** Appends per-run input, output, and total token counts to `token_usage.csv` (ignored in Git) and prints a cumulative usage summary across all security scans and log analyses.
 ---
 
 ## ⚙️ Automating Security in the SDLC (Git Pre-Commit Hook)
