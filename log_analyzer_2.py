@@ -26,7 +26,15 @@ response = ollama.chat(
     ]
 )
 
-raw_output = response["message"]["content"].strip()
+result = response["message"]["content"].strip()
+
+# Track token consumption
+in_tokens = response.get("prompt_eval_count", 0)
+out_tokens = response.get("eval_count", 0)
+print(f"📊 Tokens Used -> Input: {in_tokens} | Output: {out_tokens} | Total: {in_tokens + out_tokens}")
+
+print(f"\n{result}\n")
+
 
 try:
     incident = json.loads(raw_output)
